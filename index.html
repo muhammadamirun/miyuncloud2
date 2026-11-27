@@ -15,7 +15,7 @@
 
 body {
   font-family: Arial, Helvetica, sans-serif;
-  background: white;
+  background: #fff;
   color: #111;
 }
 
@@ -25,7 +25,7 @@ a {
 }
 
 .announcement {
-  background: #111;
+  background: #FF0000;
   color: white;
   text-align: center;
   padding: 10px;
@@ -55,8 +55,12 @@ nav {
   letter-spacing: 1px;
 }
 
+nav a {
+  transition: color .3s ease;
+}
+
 nav a:hover {
-  opacity: .5;
+  color: #FF0000;
 }
 
 .header-right {
@@ -95,11 +99,12 @@ nav a:hover {
   font-weight: bold;
   color: #888;
   cursor: pointer;
+  transition: color .3s ease;
 }
 
 .filter.active,
 .filter:hover {
-  color: #111;
+  color: #FF0000;
   text-decoration: underline;
   text-underline-offset: 5px;
 }
@@ -113,7 +118,28 @@ nav a:hover {
 
 .product {
   padding-bottom: 30px;
-  animation: fadeUp .6s ease both;
+  animation: fadeUp .7s ease both;
+  transition: transform .4s ease;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+}
+
+.product:nth-child(1) {
+  animation-delay: .1s;
+}
+
+.product:nth-child(2) {
+  animation-delay: .2s;
+}
+
+.product:nth-child(3) {
+  animation-delay: .3s;
+}
+
+.product:nth-child(4) {
+  animation-delay: .4s;
 }
 
 .product-image {
@@ -121,17 +147,21 @@ nav a:hover {
   overflow: hidden;
   background: #f3f3f3;
   position: relative;
+  cursor: pointer;
 }
 
 .product-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform .6s ease;
+  transition:
+    transform .7s cubic-bezier(.2,.7,.3,1),
+    filter .7s ease;
 }
 
-.product:hover img {
-  transform: scale(1.05);
+.product:hover .product-image img {
+  transform: scale(1.08);
+  filter: brightness(.95);
 }
 
 .tag {
@@ -172,18 +202,27 @@ nav a:hover {
   width: calc(100% - 20px);
   margin: 0 10px;
   padding: 12px;
-  border: 1px solid #ddd;
+  border: 1px solid #FF0000;
   background: white;
+  color: #111;
   font-size: 10px;
   font-weight: bold;
   letter-spacing: 1px;
   cursor: pointer;
-  transition: .25s;
+  transition:
+    background .3s ease,
+    color .3s ease,
+    transform .3s ease;
 }
 
 .add:hover {
-  background: #111;
+  background: #FF0000;
   color: white;
+  transform: translateY(-2px);
+}
+
+.add:active {
+  transform: scale(.97);
 }
 
 footer {
@@ -202,6 +241,7 @@ footer {
     opacity: 0;
     transform: translateY(18px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -223,6 +263,15 @@ footer {
 
   .logo {
     font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
   }
 }
 </style>
@@ -301,10 +350,10 @@ MIYUN SHOP — NEW COLLECTION
     </div>
     <div class="info">
       <div>
-        <p class="name">MIYUN SNEAKERS</p>
+        <p class="name">RED STREET SNEAKERS</p>
         <p class="category">Red / Street</p>
       </div>
-      <p class="price">RM 259</p>
+      <p class="price">RM 899</p>
     </div>
     <button class="add">ADD TO BAG</button>
   </article>
@@ -315,7 +364,7 @@ MIYUN SHOP — NEW COLLECTION
     </div>
     <div class="info">
       <div>
-        <p class="name">MIYUN CAP</p>
+        <p class="name">MIYUN S CAP</p>
         <p class="category">Black / One Size</p>
       </div>
       <p class="price">RM 59</p>
@@ -330,7 +379,7 @@ MIYUN SHOP — NEW COLLECTION
     <strong style="font-size:20px;color:#111;">MIYUN</strong>
     <p style="margin-top:12px;">© 2026 MIYUN</p>
   </div>
-  <p>INSTAGRAM　 CONTACT　 SHIPPING</p>
+  <p>INSTAGRAM　 CONTACT　 SHIPPING POSTAGE</p>
 </footer>
 
 <script>
@@ -340,6 +389,7 @@ document.querySelectorAll(".add").forEach(button => {
   button.addEventListener("click", () => {
     cart++;
     document.getElementById("cart").textContent = cart;
+
     button.textContent = "ADDED ✓";
 
     setTimeout(() => {
