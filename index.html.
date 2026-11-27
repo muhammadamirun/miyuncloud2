@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIYUN — Shop</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: white;
+  color: #111;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.announcement {
+  background: #111;
+  color: white;
+  text-align: center;
+  padding: 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 4%;
+  border-bottom: 1px solid #eee;
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+nav a:hover {
+  opacity: .5;
+}
+
+.header-right {
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px 4% 25px;
+}
+
+.heading h1 {
+  font-size: 22px;
+  letter-spacing: -1px;
+}
+
+.heading p {
+  font-size: 11px;
+  color: #777;
+  margin-top: 8px;
+}
+
+.filters {
+  display: flex;
+  gap: 22px;
+  padding: 0 4% 25px;
+}
+
+.filter {
+  border: none;
+  background: none;
+  font-size: 11px;
+  font-weight: bold;
+  color: #888;
+  cursor: pointer;
+}
+
+.filter.active,
+.filter:hover {
+  color: #111;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 0 4px;
+}
+
+.product {
+  padding-bottom: 30px;
+  animation: fadeUp .6s ease both;
+}
+
+.product-image {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #f3f3f3;
+  position: relative;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+
+.product:hover img {
+  transform: scale(1.05);
+}
+
+.tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: white;
+  padding: 7px 9px;
+  font-size: 9px;
+  font-weight: bold;
+  z-index: 1;
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 10px;
+}
+
+.name {
+  font-size: 11px;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.category {
+  font-size: 10px;
+  color: #888;
+}
+
+.price {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.add {
+  width: calc(100% - 20px);
+  margin: 0 10px;
+  padding: 12px;
+  border: 1px solid #ddd;
+  background: white;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.add:hover {
+  background: #111;
+  color: white;
+}
+
+footer {
+  border-top: 1px solid #eee;
+  margin-top: 50px;
+  padding: 35px 4%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #777;
+  letter-spacing: 1px;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 800px) {
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  nav a:nth-child(n+3) {
+    display: none;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+MIYUN SHOP — NEW COLLECTION
+</div>
+
+<header>
+  <a href="#" class="logo">MIYUN</a>
+
+  <nav>
+    <a href="#shop">SHOP</a>
+    <a href="#shop">NEW</a>
+    <a href="#shop">LOOKBOOK</a>
+    <a href="#footer">ABOUT</a>
+  </nav>
+
+  <div class="header-right">
+    BAG (<span id="cart">0</span>)
+  </div>
+</header>
+
+<section class="heading" id="shop">
+  <div>
+    <h1>SHOP ALL</h1>
+    <p>MIYUN COLLECTION / 2026</p>
+  </div>
+  <p id="count">04 ITEMS</p>
+</section>
+
+<div class="filters">
+  <button class="filter active" data-category="all">ALL</button>
+  <button class="filter" data-category="tops">TOPS</button>
+  <button class="filter" data-category="accessories">ACCESSORIES</button>
+</div>
+
+<main class="products">
+
+  <article class="product" data-category="tops">
+    <div class="product-image">
+      <span class="tag">NEW</span>
+      <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=85" alt="Fashion">
+    </div>
+    <div class="info">
+      <div>
+        <p class="name">MIYUN T-SHIRT</p>
+        <p class="category">Black / Cotton</p>
+      </div>
+      <p class="price">RM 89</p>
+    </div>
+    <button class="add">ADD TO BAG</button>
+  </article>
+
+  <article class="product" data-category="tops">
+    <div class="product-image">
+      <img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=800&q=85" alt="Clothing">
+    </div>
+    <div class="info">
+      <div>
+        <p class="name">BOX LOGO HOODIE</p>
+        <p class="category">Grey / Heavyweight</p>
+      </div>
+      <p class="price">RM 189</p>
+    </div>
+    <button class="add">ADD TO BAG</button>
+  </article>
+
+  <article class="product" data-category="accessories">
+    <div class="product-image">
+      <span class="tag">LIMITED</span>
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85" alt="Sneakers">
+    </div>
+    <div class="info">
+      <div>
+        <p class="name">MIYUN SNEAKERS</p>
+        <p class="category">Red / Street</p>
+      </div>
+      <p class="price">RM 259</p>
+    </div>
+    <button class="add">ADD TO BAG</button>
+  </article>
+
+  <article class="product" data-category="accessories">
+    <div class="product-image">
+      <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=800&q=85" alt="Accessories">
+    </div>
+    <div class="info">
+      <div>
+        <p class="name">MIYUN CAP</p>
+        <p class="category">Black / One Size</p>
+      </div>
+      <p class="price">RM 59</p>
+    </div>
+    <button class="add">ADD TO BAG</button>
+  </article>
+
+</main>
+
+<footer id="footer">
+  <div>
+    <strong style="font-size:20px;color:#111;">MIYUN</strong>
+    <p style="margin-top:12px;">© 2026 MIYUN</p>
+  </div>
+  <p>INSTAGRAM　 CONTACT　 SHIPPING</p>
+</footer>
+
+<script>
+let cart = 0;
+
+document.querySelectorAll(".add").forEach(button => {
+  button.addEventListener("click", () => {
+    cart++;
+    document.getElementById("cart").textContent = cart;
+    button.textContent = "ADDED ✓";
+
+    setTimeout(() => {
+      button.textContent = "ADD TO BAG";
+    }, 1000);
+  });
+});
+
+document.querySelectorAll(".filter").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".filter").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    const category = button.dataset.category;
+    let total = 0;
+
+    document.querySelectorAll(".product").forEach(product => {
+      const show = category === "all" ||
+        product.dataset.category === category;
+
+      product.style.display = show ? "block" : "none";
+
+      if (show) total++;
+    });
+
+    document.getElementById("count").textContent =
+      total + " ITEMS";
+  });
+});
+</script>
+
+</body>
+</html>
